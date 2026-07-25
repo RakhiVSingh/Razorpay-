@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Razorpay · elevated clone</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f7f9fc;
+      color: #0b1a33;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ----- NAVBAR (glassmorphism) ----- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+      padding: 0.6rem 0;
+      transition: box-shadow 0.2s;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .navbar.scrolled {
+      box-shadow: 0 12px 40px rgba(0, 20, 60, 0.06);
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(145deg, #0b1a33, #1f3a7a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .logo i {
+      background: linear-gradient(135deg, #2b6bff, #7a4dff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 2.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+      list-style: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #1f2b48;
+    }
+
+    .nav-links li {
+      padding: 0.3rem 0;
+      border-bottom: 2px solid transparent;
+      transition: 0.15s;
+      cursor: default;
+      letter-spacing: -0.01em;
+      position: relative;
+    }
+    .nav-links li:hover {
+      border-bottom-color: #2b6bff;
+      color: #0b1a33;
+    }
+
+    /* ----- MEGA MENU (full-width, hover) ----- */
+    .nav-links li.has-mega {
+      cursor: pointer;
+    }
+
+    .mega-menu {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 66px;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 0 0 28px 28px;
+      box-shadow: 0 30px 60px rgba(11, 26, 51, 0.12);
+      border-top: 1px solid rgba(0,0,0,0.04);
+      padding: 2.2rem 0 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+      z-index: 200;
+    }
+
+    .nav-links li.has-mega:hover .mega-menu,
+    .mega-menu:hover {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .mega-menu-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem 1.6rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0 2.5rem;
+    }
+
+    .mega-menu-inner.cols-4 {
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+
+    .mega-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .mega-heading {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #8592a8;
+      text-transform: uppercase;
+      margin-top: 0.6rem;
+    }
+    .mega-heading:first-child {
+      margin-top: 0;
+    }
+
+    .mega-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      text-align: left;
+      cursor: pointer;
+      border-radius: 14px;
+      padding: 0.4rem 0.5rem;
+      margin: 0 -0.5rem;
+      transition: background 0.15s;
+    }
+    .mega-item:hover {
+      background: #eef4ff;
+    }
+
+    .mega-item i {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2b6bff, #5a3dff);
+      color: white;
+      font-size: 1.05rem;
+    }
+
+    .mega-item-text h5 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0b1a33;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+    .mega-item-text p {
+      font-size: 0.85rem;
+      color: #5a6c88;
+      margin-top: 0.15rem;
+      line-height: 1.35;
+      font-weight: 400;
+    }
+
+    .mega-badge-new {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #0f9d58;
+      background: #e3f7ea;
+      padding: 0.12rem 0.45rem;
+      border-radius: 20px;
+      letter-spacing: 0.02em;
+    }
+
+    .mega-link {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #1f2b48;
+      cursor: pointer;
+      padding: 0.15rem 0.5rem;
+      margin: 0 -0.5rem;
+      border-radius: 10px;
+      transition: background 0.15s, color 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .mega-link:hover {
+      background: #eef4ff;
+      color: #2b6bff;
+    }
+
+    .mega-menu-footer {
+      border-top: 1px solid rgba(0,0,0,0.05);
+      text-align: center;
+      padding: 0.9rem 0;
+      font-size: 0.8rem;
+      color: #6a7e9e;
+      background: rgba(247,249,252,0.6);
+      border-radius: 0 0 28px 28px;
+    }
+
+    @media (max-width: 900px) {
+      .mega-menu { display: none; }
+      .simple-dropdown { display: none; }
+    }
+
+    /* ----- SIMPLE DROPDOWN (compact) ----- */
+    .nav-links li.has-dropdown {
+      cursor: pointer;
+    }
+
+    .simple-dropdown {
+      position: absolute;
+      top: calc(100% + 18px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 20px;
+      box-shadow: 0 30px 60px rgba(11, 26, 51, 0.14);
+      border: 1px solid rgba(0,0,0,0.04);
+      padding: 1.2rem 1.4rem;
+      min-width: 240px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+      z-index: 200;
+      cursor: default;
+    }
+
+    .nav-links li.has-dropdown:hover .simple-dropdown,
+    .simple-dropdown:hover {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .simple-dropdown .mega-heading {
+      margin-top: 0;
+    }
+
+    .simple-dropdown .mega-link {
+      font-size: 1rem;
+      padding: 0.5rem 0.6rem;
+      margin: 0.1rem -0.6rem;
+      border-radius: 12px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .flag-icon {
+      font-size: 1.3rem;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.04));
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #d9e0eb;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #1f2b48;
+    }
+    .btn-outline:hover {
+      border-color: #2b6bff;
+      background: #eef4ff;
+      box-shadow: 0 4px 12px rgba(43,107,255,0.08);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2b6bff, #5a3dff);
+      border: none;
+      color: white;
+      padding: 0.45rem 1.6rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 6px 18px rgba(43, 107, 255, 0.25);
+    }
+    .btn-primary:hover {
+      transform: scale(1.03) translateY(-2px);
+      box-shadow: 0 10px 28px rgba(43, 107, 255, 0.35);
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.6rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #0b1a33;
+    }
+
+    /* ----- HERO (modern) ----- */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3.8rem 0 2.8rem;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: -10%;
+      width: 70%;
+      height: 120%;
+      background: radial-gradient(circle, rgba(43,107,255,0.08) 0%, transparent 70%);
+      filter: blur(80px);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -10%;
+      right: -5%;
+      width: 50%;
+      height: 80%;
+      background: radial-gradient(circle, rgba(122,77,255,0.06) 0%, transparent 70%);
+      filter: blur(80px);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      flex: 1 1 45%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-content h1 {
+      font-size: 3.4rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      background: linear-gradient(145deg, #0b1a33, #1f3a7a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-content h1 span {
+      background: linear-gradient(135deg, #2b6bff, #7a4dff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-content p {
+      font-size: 1.15rem;
+      color: #3a4c6b;
+      margin: 1.2rem 0 1.8rem;
+      max-width: 90%;
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-hero-primary {
+      background: linear-gradient(135deg, #2b6bff, #5a3dff);
+      border: none;
+      color: white;
+      padding: 0.8rem 2.6rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: 0 8px 24px rgba(43, 107, 255, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-hero-primary::after {
+      content: '→';
+      position: absolute;
+      right: 1.2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0;
+      transition: 0.25s;
+    }
+    .btn-hero-primary:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 14px 34px rgba(43, 107, 255, 0.4);
+      padding-right: 3.2rem;
+    }
+    .btn-hero-primary:hover::after {
+      opacity: 1;
+      right: 1.6rem;
+    }
+
+    .btn-hero-secondary {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(4px);
+      border: 1px solid #d9e0eb;
+      padding: 0.8rem 2.6rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #1f2b48;
+    }
+    .btn-hero-secondary:hover {
+      border-color: #2b6bff;
+      background: white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .hero-stats span {
+      font-weight: 500;
+      color: #1f2b48;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-stats i {
+      color: #2b6bff;
+      font-size: 1.2rem;
+    }
+
+    .hero-image {
+      flex: 1 1 45%;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-image img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 40px;
+      box-shadow: 0 30px 60px rgba(0, 20, 60, 0.08);
+      border: 1px solid rgba(255,255,255,0.4);
+      transition: 0.3s;
+    }
+    .hero-image img:hover {
+      transform: scale(1.01);
+    }
+
+    /* ----- FLOATING DASHBOARD CARDS (hero animation) ----- */
+    .floating-cards {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .float-card {
+      position: absolute;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 0.8rem 1.2rem;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+      border: 1px solid rgba(255,255,255,0.8);
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: #0b1a33;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      animation: floatUp 6s ease-in-out infinite alternate;
+    }
+    .float-card i {
+      font-size: 1.2rem;
+      color: #2b6bff;
+    }
+    .float-card .green {
+      color: #0f9d58;
+    }
+    .float-card .purple {
+      color: #7a4dff;
+    }
+    .float-card:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+    .float-card:nth-child(2) { bottom: 15%; right: 8%; animation-delay: 2s; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0px) rotate(0deg); }
+      100% { transform: translateY(-18px) rotate(2deg); }
+    }
+
+    /* ----- COMPANIES (glass + sliding) ----- */
+    .companies {
+      padding: 1.2rem 0;
+      margin: 0.5rem 0 2.5rem;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(8px);
+      border-radius: 80px;
+      border: 1px solid rgba(255,255,255,0.6);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .companies-track {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      animation: slideCompanies 20s linear infinite;
+      width: max-content;
+      padding: 0 2rem;
+    }
+
+    .company-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #1f2b48;
+      opacity: 0.85;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      transition: 0.2s;
+      padding: 0.2rem 0.6rem;
+    }
+    .company-item i {
+      font-size: 2rem;
+    }
+    .company-item:hover {
+      opacity: 1;
+      color: #0b1a33;
+      transform: scale(1.08);
+    }
+
+    @keyframes slideCompanies {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ----- SECTION TITLES (gradient) ----- */
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      background: linear-gradient(145deg, #0b1a33, #1f3a7a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      color: #3a4c6b;
+      margin-bottom: 2.2rem;
+      font-size: 1.1rem;
+      font-weight: 400;
+    }
+
+    /* ----- PAYMENT SUITE (cards with gradient border) ----- */
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0 3.5rem;
+    }
+    .payment-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(6px);
+      padding: 2rem 1.2rem;
+      border-radius: 32px;
+      border: 1px solid rgba(255,255,255,0.8);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.02);
+      transition: 0.25s ease;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+    .payment-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 32px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(43,107,255,0.15), rgba(122,77,255,0.1));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .payment-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 48px rgba(43, 107, 255, 0.06);
+      background: white;
+    }
+    .payment-card i {
+      font-size: 2.2rem;
+      background: linear-gradient(135deg, #2b6bff, #7a4dff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.7rem;
+    }
+    .payment-card h4 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #0b1a33;
+    }
+    .payment-card p {
+      font-size: 0.9rem;
+      color: #4a5f7e;
+      line-height: 1.4;
+      margin: 0.3rem 0 0.6rem;
+    }
+    .payment-card a {
+      display: inline-block;
+      margin-top: 0.3rem;
+      color: #2b6bff;
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .payment-card a:hover {
+      color: #1a4fd0;
+      transform: translateX(4px);
+    }
+
+    /* ----- BANKING (glass dark) ----- */
+    .banking-section {
+      background: linear-gradient(145deg, #0b1a33, #142b50);
+      color: white;
+      border-radius: 48px;
+      padding: 3rem 2.2rem;
+      margin: 3rem 0;
+      box-shadow: 0 20px 60px rgba(11, 26, 51, 0.2);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .banking-section .section-title {
+      background: linear-gradient(135deg, #ffffff, #c5d9ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .banking-section .section-sub {
+      color: #a3bce6;
+    }
+    .banking-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-top: 1.8rem;
+    }
+    .bank-card {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(6px);
+      padding: 2rem 1.2rem;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: 0.2s;
+    }
+    .bank-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .bank-card i {
+      font-size: 2.2rem;
+      background: linear-gradient(135deg, #7aa2ff, #b8ccff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+    .bank-card h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    .bank-card p {
+      color: #b3c9ff;
+      font-size: 0.9rem;
+    }
+
+    /* ----- STATISTICS (animated counters) ----- */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 2rem;
+      margin: 2.5rem 0 3.5rem;
+    }
+    .stat-item {
+      background: rgba(255,255,255,0.5);
+      backdrop-filter: blur(4px);
+      padding: 2rem 1rem;
+      border-radius: 32px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+    .stat-item .number {
+      font-size: 2.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #2b6bff, #7a4dff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat-item .label {
+      font-size: 1rem;
+      color: #3a4c6b;
+      margin-top: 0.2rem;
+    }
+
+    /* ----- DEVELOPER SECTION (dark) ----- */
+    .dev-section {
+      background: #0b1a33;
+      border-radius: 48px;
+      padding: 3rem 2.2rem;
+      margin: 3rem 0;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+    .dev-section .section-title {
+      background: linear-gradient(135deg, #ffffff, #a3bce6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .dev-section .section-sub {
+      color: #8aa3cc;
+    }
+    .dev-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+    .code-block {
+      background: #101f3a;
+      border-radius: 24px;
+      padding: 1.8rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255,255,255,0.04);
+      color: #c5d9ff;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .code-block .cm { color: #6a8bb0; }
+    .code-block .fn { color: #7aa2ff; }
+    .code-block .str { color: #b8ccff; }
+    .code-block .kw { color: #7a4dff; }
+    .dev-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: flex-start;
+      padding-top: 0.5rem;
+    }
+    .dev-tool {
+      background: rgba(255,255,255,0.04);
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      border: 1px solid rgba(255,255,255,0.06);
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #b3c9ff;
+      transition: 0.2s;
+    }
+    .dev-tool:hover {
+      background: rgba(255,255,255,0.08);
+      color: white;
+    }
+    .dev-tool i {
+      margin-right: 0.4rem;
+      color: #7aa2ff;
+    }
+
+    @media (max-width: 768px) {
+      .dev-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ----- FEATURES (glass) ----- */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0 3.5rem;
+    }
+    .feature-item {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(4px);
+      padding: 2rem 1rem;
+      border-radius: 32px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.7);
+      transition: 0.2s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+    }
+    .feature-item:hover {
+      transform: scale(1.02);
+      background: white;
+      box-shadow: 0 16px 40px rgba(43, 107, 255, 0.04);
+    }
+    .feature-item i {
+      font-size: 2.4rem;
+      background: linear-gradient(135deg, #2b6bff, #7a4dff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+    .feature-item h4 {
+      font-weight: 600;
+      color: #0b1a33;
+    }
+
+    /* ----- TESTIMONIALS (cards) ----- */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0 3rem;
+    }
+    .testimonial-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(6px);
+      padding: 2rem 1.6rem;
+      border-radius: 36px;
+      border: 1px solid rgba(255,255,255,0.7);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.01);
+      transition: 0.2s;
+    }
+    .testimonial-card:hover {
+      background: white;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.02);
+    }
+    .testimonial-card .avatar {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+    .testimonial-card .avatar i {
+      font-size: 2.8rem;
+      background: linear-gradient(135deg, #eef3ff, #d9e4ff);
+      padding: 0.4rem;
+      border-radius: 40px;
+      color: #2b6bff;
+    }
+    .testimonial-card .name {
+      font-weight: 600;
+      color: #0b1a33;
+    }
+    .testimonial-card .company {
+      font-size: 0.85rem;
+      color: #4a5f7e;
+    }
+    .testimonial-card .review {
+      font-style: italic;
+      color: #1f2b48;
+      line-height: 1.5;
+      margin-top: 0.5rem;
+    }
+
+    /* ----- FAQ (accordion) ----- */
+    .faq-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 800px;
+      margin: 2rem auto 3rem;
+    }
+    .faq-item {
+      background: rgba(255,255,255,0.5);
+      backdrop-filter: blur(4px);
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.6);
+      overflow: hidden;
+      transition: 0.2s;
+    }
+    .faq-item:hover {
+      background: rgba(255,255,255,0.7);
+    }
+    .faq-question {
+      padding: 1.2rem 1.8rem;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: #0b1a33;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    .faq-question i {
+      transition: 0.25s;
+      color: #2b6bff;
+    }
+    .faq-item.open .faq-question i {
+      transform: rotate(180deg);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      padding: 0 1.8rem;
+      color: #3a4c6b;
+      line-height: 1.6;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+      padding: 0 1.8rem 1.4rem;
+    }
+
+    /* ----- FOOTER (glass) ----- */
+    footer {
+      margin-top: 4rem;
+      padding: 3rem 0 1.5rem;
+      border-top: 1px solid rgba(0,0,0,0.03);
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(8px);
+      border-radius: 48px 48px 0 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 2rem;
+    }
+    .footer-col h5 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #0b1a33;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col ul li {
+      font-size: 0.9rem;
+      color: #3a4c6b;
+      margin-bottom: 0.6rem;
+      cursor: default;
+      transition: 0.1s;
+    }
+    .footer-col ul li:hover {
+      color: #2b6bff;
+      transform: translateX(4px);
+    }
+    .footer-bottom {
+      margin-top: 2.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6a7e9e;
+      border-top: 1px solid rgba(0,0,0,0.03);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .footer-bottom span { cursor: default; }
+    .footer-bottom span:hover { color: #2b6bff; }
+
+    /* ----- SCROLL TOP (glass) ----- */
+    .scroll-top {
+      position: fixed;
+      bottom: 2.2rem;
+      right: 2.2rem;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.6);
+      color: #0b1a33;
+      border-radius: 60px;
+      padding: 0.7rem 1.2rem;
+      font-size: 1.2rem;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.04);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.25s;
+      z-index: 99;
+    }
+    .scroll-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    .scroll-top:hover {
+      background: white;
+      box-shadow: 0 12px 32px rgba(43, 107, 255, 0.08);
+    }
+
+    /* ----- SCROLL REVEAL (intersection observer) ----- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 1024px) {
+      .hero-content h1 { font-size: 2.7rem; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: rgba(255,255,255,0.9);
+        backdrop-filter: blur(12px);
+        padding: 1.2rem 1.5rem;
+        border-radius: 28px;
+        margin-top: 0.8rem;
+        box-shadow: 0 16px 40px rgba(0,0,0,0.02);
+        gap: 0.8rem;
+      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: block; }
+      .nav-actions { margin-left: auto; gap: 0.4rem; }
+      .hero { flex-direction: column; }
+      .hero-content h1 { font-size: 2.2rem; }
+      .hero-content p { max-width: 100%; }
+      .companies { border-radius: 40px; }
+      .payment-grid { grid-template-columns: repeat(2, 1fr); }
+      .banking-grid { grid-template-columns: 1fr 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .float-card { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 1.2rem; }
+      .hero-content h1 { font-size: 1.9rem; }
+      .payment-grid { grid-template-columns: 1fr; }
+      .banking-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-actions .btn-outline { display: none; }
+      .hero-stats { gap: 1rem; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-container">
+    <div class="logo"><i class="fas fa-bolt"></i> Razorpay</div>
+    <ul class="nav-links" id="navLinks">
+
+      <!-- ===== PAYMENTS MEGA MENU ===== -->
+      <li class="has-mega">
+        Payments
+        <div class="mega-menu" id="paymentsMega">
+          <div class="mega-menu-inner">
+            <div class="mega-col">
+              <div class="mega-heading">Accept Payments Online</div>
+              <div class="mega-item"><i class="fas fa-layer-group"></i><div class="mega-item-text"><h5>Payment Aggregator</h5><p>Accepting payments made easy</p></div></div>
+              <div class="mega-item"><i class="fas fa-credit-card"></i><div class="mega-item-text"><h5>Payment Gateway</h5><p>Payments on your Website &amp; App</p></div></div>
+              <div class="mega-item"><i class="fas fa-link"></i><div class="mega-item-text"><h5>Payment Links</h5><p>Create &amp; send links to collect money</p></div></div>
+              <div class="mega-item"><i class="fas fa-file-invoice"></i><div class="mega-item-text"><h5>Payment Pages</h5><p>Get paid with personalized page</p></div></div>
+              <div class="mega-item"><i class="fas fa-qrcode"></i><div class="mega-item-text"><h5>QR Codes</h5><p>Multi-feature QR for your business</p></div></div>
+              <div class="mega-item"><i class="fas fa-bolt"></i><div class="mega-item-text"><h5>UPI Payments <span class="mega-badge-new">NEW</span></h5><p>Discover the complete UPI stack</p></div></div>
+            </div>
+            <div class="mega-col">
+              <div class="mega-heading" style="margin-top:0;">&nbsp;</div>
+              <div class="mega-item"><i class="fas fa-cart-shopping"></i><div class="mega-item-text"><h5>Magic Checkout <span class="mega-badge-new">NEW</span></h5><p>Improve Order Conversions</p></div></div>
+              <div class="mega-item"><i class="fas fa-rotate"></i><div class="mega-item-text"><h5>Subscriptions</h5><p>Collect recurring subscription payments</p></div></div>
+              <div class="mega-item"><i class="fas fa-bolt-lightning"></i><div class="mega-item-text"><h5>Instant Settlement</h5><p>Customer payments settled faster</p></div></div>
+              <div class="mega-item"><i class="fas fa-sliders"></i><div class="mega-item-text"><h5>Optimizer</h5><p>Manage multiple payment gateways</p></div></div>
+              <div class="mega-heading">Accept Payments Offline</div>
+              <div class="mega-item"><i class="fas fa-mobile-screen"></i><div class="mega-item-text"><h5>Razorpay POS</h5><p>Accept Payments In-Store</p></div></div>
+            </div>
+            <div class="mega-col">
+              <div class="mega-heading" style="margin-top:0;">Accept International Payments</div>
+              <div class="mega-item"><i class="fas fa-globe"></i><div class="mega-item-text"><h5>International Payments</h5><p>Accept payments from across the globe</p></div></div>
+              <div class="mega-item"><i class="fas fa-paper-plane"></i><div class="mega-item-text"><h5>International Bank Transfers</h5><p>Accept USD, GBP, EUR</p></div></div>
+              <div class="mega-heading">Built For Global Businesses</div>
+              <div class="mega-item"><i class="fas fa-globe"></i><div class="mega-item-text"><h5>Accept Payments from India <span class="mega-badge-new">NEW</span></h5><p>Seamless INR collections</p></div></div>
+              <div class="mega-heading">All-in-One Payments</div>
+              <div class="mega-item"><i class="fas fa-circle-nodes"></i><div class="mega-item-text"><h5>Omnichannel Payments <span class="mega-badge-new">NEW</span></h5><p>One Platform for All Channels</p></div></div>
+            </div>
+          </div>
+          <div class="mega-menu-footer">Payment aggregation services provided by Razorpay Payments Private Limited</div>
+        </div>
+      </li>
+
+      <!-- ===== BANKING+ MEGA MENU ===== -->
+      <li class="has-mega">
+        Banking+
+        <div class="mega-menu" id="bankingMega">
+          <div class="mega-menu-inner">
+            <div class="mega-col">
+              <div class="mega-heading">Business Banking Plus</div>
+              <div class="mega-item"><i class="fas fa-xmark"></i><div class="mega-item-text"><h5>RazorpayX</h5><p>Business Banking Supercharged</p></div></div>
+              <div class="mega-item"><i class="fas fa-people-arrows"></i><div class="mega-item-text"><h5>Vendor Payments <span class="mega-badge-new">NEW</span></h5><p>Accounts Payable Automation</p></div></div>
+              <div class="mega-item"><i class="fas fa-bullseye"></i><div class="mega-item-text"><h5>Payouts</h5><p>24×7, Instant &amp; Automated</p></div></div>
+              <div class="mega-item"><i class="fas fa-link"></i><div class="mega-item-text"><h5>Payout Links</h5><p>Send money without account details</p></div></div>
+              <div class="mega-item"><i class="fas fa-id-card"></i><div class="mega-item-text"><h5>Corporate Cards <span class="mega-badge-new">NEW</span></h5><p>Streamline business expenses</p></div></div>
+            </div>
+            <div class="mega-col">
+              <div class="mega-heading" style="margin-top:0;">&nbsp;</div>
+              <div class="mega-item"><i class="fas fa-building-columns"></i><div class="mega-item-text"><h5>Current Account</h5><p>Supercharged for businesses</p></div></div>
+              <div class="mega-item"><i class="fas fa-file-shield"></i><div class="mega-item-text"><h5>Escrow+ Account <span class="mega-badge-new">NEW</span></h5><p>Escrow for digital-first businesses</p></div></div>
+              <div class="mega-item"><i class="fas fa-money-bill-transfer"></i><div class="mega-item-text"><h5>Forex/FDI Transfers <span class="mega-badge-new">NEW</span></h5><p>Expert-led foreign currency</p></div></div>
+              <div class="mega-item"><i class="fas fa-circle-check"></i><div class="mega-item-text"><h5>Bank Account Verification <span class="mega-badge-new">NEW</span></h5><p>Verify Bank Account, UPI or IFSC</p></div></div>
+              <div class="mega-item"><i class="fas fa-percent"></i><div class="mega-item-text"><h5>Tax Payments</h5><p>Pay business taxes in under 30s</p></div></div>
+            </div>
+            <div class="mega-col">
+              <div class="mega-heading" style="margin-top:0;">&nbsp;</div>
+              <div class="mega-item"><i class="fas fa-building"></i><div class="mega-item-text"><h5>Business Banking+</h5><p>Next-generation banking</p></div></div>
+              <div class="mega-item"><i class="fas fa-gift"></i><div class="mega-item-text"><h5>Free Tools</h5><p>Essential Business Tools</p></div></div>
+              <div class="mega-heading">Start Your Business</div>
+              <div class="mega-item"><i class="fas fa-briefcase"></i><div class="mega-item-text"><h5>Company Registration</h5><p>Simplify your incorporation journey</p></div></div>
+            </div>
+          </div>
+          <div class="mega-menu-footer">Business Banking+ operated under RZPX Limited</div>
+        </div>
+      </li>
+
+      <!-- ===== PAYROLL SIMPLE DROPDOWN ===== -->
+      <li class="has-dropdown">
+        Payroll
+        <div class="simple-dropdown" id="payrollDropdown">
+          <div class="mega-heading">Payroll</div>
+          <div class="mega-link">For Startups &amp; SMEs</div>
+          <div class="mega-link">For Enterprises <span class="mega-badge-new">NEW</span></div>
+        </div>
+      </li>
+
+      <!-- ===== PARTNERS SIMPLE DROPDOWN ===== -->
+      <li class="has-dropdown">
+        Partners
+        <div class="simple-dropdown" id="partnersDropdown">
+          <div class="mega-link">Partner Program</div>
+          <div class="mega-link">RazorpayX Partners</div>
+        </div>
+      </li>
+
+      <!-- ===== RESOURCES MEGA MENU ===== -->
+      <li class="has-mega">
+        Resources
+        <div class="mega-menu" id="resourcesMega">
+          <div class="mega-menu-inner cols-4">
+            <div class="mega-col">
+              <div class="mega-heading" style="margin-top:0;">Awareness</div>
+              <div class="mega-link">Blog</div><div class="mega-link">Learn</div><div class="mega-link">Events</div>
+              <div class="mega-link">White Papers</div><div class="mega-link">Customer Stories</div>
+            </div>
+            <div class="mega-col">
+              <div class="mega-heading" style="margin-top:0;">Developers</div>
+              <div class="mega-link">Developer Docs</div><div class="mega-link">Integrations</div>
+              <div class="mega-link">API Reference</div><div class="mega-link">API Playground</div>
+              <div class="mega-link">Onboarding APIs</div>
+            </div>
+            <div class="mega-col">
+              <div class="mega-heading" style="margin-top:0;">Solutions</div>
+              <div class="mega-link">SaaS</div><div class="mega-link">E-Commerce</div>
+              <div class="mega-link">Education</div><div class="mega-link">BFSI</div>
+              <div class="mega-link">Freelance</div>
+            </div>
+            <div class="mega-col">
+              <div class="mega-heading" style="margin-top:0;">Free Tools</div>
+              <div class="mega-link">GST Calculator</div><div class="mega-link">Online TDS Payment</div>
+              <div class="mega-link">GST Number Search</div><div class="mega-link">GST Search by PAN</div>
+              <div class="mega-link">ROI Calculator</div><div class="mega-link">CAGR Calculator</div>
+              <div class="mega-link">EBITDA Calculator</div><div class="mega-link">Business Directory <span class="mega-badge-new">NEW</span></div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li>Pricing</li><li>Support</li>
+    </ul>
+    <div class="nav-actions">
+      <span class="flag-icon">🇮🇳</span>
+      <button class="btn-outline">Login</button>
+      <button class="btn-primary">Sign Up</button>
+      <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <div class="floating-cards">
+      <div class="float-card"><i class="fab fa-apple purple"></i> Apple Pay <span class="green">success</span></div>
+    </div>
+    <div class="hero-content">
+      <h1>International Payments <br>for founders <span>defying all odds</span></h1>
+      <p>Accept cards, bank transfers and Apple Pay from 180+ countries</p>
+      <div class="hero-buttons">
+        <button class="btn-hero-primary">Sign Up Now</button>
+        <button class="btn-hero-secondary">Know More</button>
+      </div>
+      <div class="hero-stats">
+        <span><i class="fas fa-globe"></i> <span class="counter" data-target="135">0</span> Currencies</span>
+        <span><i class="fas fa-chart-line"></i> Higher Success Rates</span>
+        <span><i class="fab fa-apple"></i> Apple Pay</span>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://placehold.co/600x400/0b1a33/7aa2ff?text=Payments+Dashboard" alt="payments dashboard">
+    </div>
+  </section>
+
+  <!-- ========== COMPANIES ========== -->
+  <div class="companies">
+    <div class="companies-track">
+      <span class="company-item"><i class="fas fa-car" style="color:#e74c3c;"></i>OLA</span>
+      <span class="company-item"><i class="fas fa-utensils" style="color:#f39c12;"></i>zomato</span>
+      <span class="company-item"><i class="fas fa-bolt" style="color:#2ecc71;"></i>blinkit</span>
+      <span class="company-item"><i class="fas fa-basket-shopping" style="color:#3498db;"></i>zepto</span>
+      <span class="company-item"><i class="fas fa-pizza-slice" style="color:#e67e22;"></i>swiggy</span>
+      <span class="company-item"><i class="fas fa-crown" style="color:#f1c40f;"></i>Nykaa</span>
+      <span class="company-item"><i class="fas fa-broom" style="color:#1abc9c;"></i>Urban Company</span>
+      <span class="company-item"><i class="fas fa-chart-simple" style="color:#2c3e50;"></i>Zerodha</span>
+      <span class="company-item"><i class="fas fa-robot" style="color:#9b59b6;"></i>CRED</span>
+      <!-- duplicate -->
+      <span class="company-item"><i class="fas fa-car" style="color:#e74c3c;"></i>OLA</span>
+      <span class="company-item"><i class="fas fa-utensils" style="color:#f39c12;"></i>zomato</span>
+      <span class="company-item"><i class="fas fa-bolt" style="color:#2ecc71;"></i>blinkit</span>
+      <span class="company-item"><i class="fas fa-basket-shopping" style="color:#3498db;"></i>zepto</span>
+      <span class="company-item"><i class="fas fa-pizza-slice" style="color:#e67e22;"></i>swiggy</span>
+      <span class="company-item"><i class="fas fa-crown" style="color:#f1c40f;"></i>Nykaa</span>
+      <span class="company-item"><i class="fas fa-broom" style="color:#1abc9c;"></i>Urban Company</span>
+      <span class="company-item"><i class="fas fa-chart-simple" style="color:#2c3e50;"></i>Zerodha</span>
+      <span class="company-item"><i class="fas fa-robot" style="color:#9b59b6;"></i>CRED</span>
+    </div>
+  </div>
+
+  <!-- ========== STATISTICS (animated counters) ========== -->
+  <section class="stats-grid reveal">
+    <div class="stat-item"><div class="number counter" data-target="10">0</div><div class="label">M+ Businesses</div></div>
+    <div class="stat-item"><div class="number counter" data-target="180">0</div><div class="label">B+ Payments</div></div>
+    <div class="stat-item"><div class="number counter" data-target="100">0</div><div class="label">+ Payment Methods</div></div>
+    <div class="stat-item"><div class="number counter" data-target="135">0</div><div class="label">Currencies</div></div>
+  </section>
+
+  <!-- ========== PAYMENT SUITE ========== -->
+  <section>
+    <h2 class="section-title reveal">Payment Suite</h2>
+    <p class="section-sub reveal">Powerful, flexible payments for every business</p>
+    <div class="payment-grid">
+      <div class="payment-card reveal"><i class="fas fa-link"></i><h4>Payment Links</h4><p>Share links to accept payments</p><a href="#">Learn More →</a></div>
+      <div class="payment-card reveal"><i class="fas fa-credit-card"></i><h4>Payment Gateway</h4><p>Seamless checkout experience</p><a href="#">Learn More →</a></div>
+      <div class="payment-card reveal"><i class="fas fa-mobile-alt"></i><h4>UPI</h4><p>Instant UPI payments</p><a href="#">Learn More →</a></div>
+      <div class="payment-card reveal"><i class="fas fa-users"></i><h4>Smart Collect</h4><p>Collect payments from customers</p><a href="#">Learn More →</a></div>
+      <div class="payment-card reveal"><i class="fas fa-calendar-check"></i><h4>Subscriptions</h4><p>Recurring billing made easy</p><a href="#">Learn More →</a></div>
+      <div class="payment-card reveal"><i class="fas fa-route"></i><h4>Route</h4><p>Split & manage payments</p><a href="#">Learn More →</a></div>
+    </div>
+  </section>
+
+  <!-- ========== BANKING ========== -->
+  <section class="banking-section reveal">
+    <h2 class="section-title">Banking & Credit</h2>
+    <p class="section-sub">Business banking built for the modern economy</p>
+    <div class="banking-grid">
+      <div class="bank-card"><i class="fas fa-wallet"></i><h4>Current Account</h4><p>Zero balance account</p></div>
+      <div class="bank-card"><i class="fas fa-credit-card"></i><h4>Corporate Credit Card</h4><p>Spend & earn rewards</p></div>
+      <div class="bank-card"><i class="fas fa-users-cog"></i><h4>Payroll</h4><p>Automate employee payouts</p></div>
+    </div>
+  </section>
+
+  <!-- ========== DEVELOPER SECTION ========== -->
+  <section class="dev-section reveal">
+    <h2 class="section-title">Developer Experience</h2>
+    <p class="section-sub">Build with the most powerful payment APIs</p>
+    <div class="dev-grid">
+      <div>
+        <div class="code-block">
+          <span class="cm">// Install Razorpay SDK</span><br>
+          <span class="kw">npm</span> install razorpay<br><br>
+          <span class="cm">// Initialize with your keys</span><br>
+          <span class="kw">const</span> <span class="fn">razorpay</span> = <span class="kw">new</span> Razorpay({<br>
+          &nbsp;&nbsp;key_id: <span class="str">'rzp_live_...'</span>,<br>
+          &nbsp;&nbsp;key_secret: <span class="str">'••••••••••'</span><br>
+          });<br><br>
+          <span class="cm">// Create an order</span><br>
+          <span class="kw">const</span> order = <span class="kw">await</span> razorpay.orders.<span class="fn">create</span>({<br>
+          &nbsp;&nbsp;amount: <span class="str">50000</span>,<br>
+          &nbsp;&nbsp;currency: <span class="str">'INR'</span><br>
+          });
+        </div>
+      </div>
+      <div>
+        <div class="dev-tools">
+          <span class="dev-tool"><i class="fab fa-react"></i> React</span>
+          <span class="dev-tool"><i class="fab fa-node-js"></i> Node</span>
+          <span class="dev-tool"><i class="fab fa-python"></i> Python</span>
+          <span class="dev-tool"><i class="fab fa-php"></i> PHP</span>
+          <span class="dev-tool"><i class="fab fa-java"></i> Java</span>
+          <span class="dev-tool"><i class="fas fa-code"></i> REST API</span>
+          <span class="dev-tool"><i class="fas fa-box"></i> SDK</span>
+        </div>
+        <p style="color:#8aa3cc; margin-top:1.5rem; line-height:1.6;">
+          Build with the most powerful payment APIs. Rich SDKs, webhooks, and seamless integrations.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURES ========== -->
+  <section>
+    <h2 class="section-title reveal">Why Razorpay</h2>
+    <p class="section-sub reveal">Everything you need to accept and manage payments</p>
+    <div class="features-grid">
+      <div class="feature-item reveal"><i class="fas fa-hand-holding-usd"></i><h4>No Setup Fee</h4></div>
+      <div class="feature-item reveal"><i class="fas fa-plug"></i><h4>API Integration</h4></div>
+      <div class="feature-item reveal"><i class="fas fa-clock"></i><h4>Fast Settlement</h4></div>
+      <div class="feature-item reveal"><i class="fas fa-qrcode"></i><h4>100+ Payment Methods</h4></div>
+      <div class="feature-item reveal"><i class="fas fa-headset"></i><h4>24x7 Support</h4></div>
+      <div class="feature-item reveal"><i class="fas fa-chart-pie"></i><h4>Dashboard</h4></div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section>
+    <h2 class="section-title reveal">What our partners say</h2>
+    <p class="section-sub reveal">Trusted by thousands of businesses</p>
+    <div class="testimonial-grid">
+      <div class="testimonial-card reveal">
+        <div class="avatar"><i class="fas fa-user-circle"></i><div><div class="name">Vinay Dube</div><div class="company">Co-Founder & CEO</div></div></div>
+        <div class="review">“Razorpay made cross-border payments seamless. Our revenue grew 2x.”</div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="avatar"><i class="fas fa-user-circle"></i><div><div class="name">Priya Sharma</div><div class="company">CTO, Blinkit</div></div></div>
+        <div class="review">“The payment suite is incredibly robust. 10/10 recommend.”</div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="avatar"><i class="fas fa-user-circle"></i><div><div class="name">Rahul Jain</div><div class="company">Zomato</div></div></div>
+        <div class="review">“Integration was a breeze and success rates are unmatched.”</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FAQ ========== -->
+  <section>
+    <h2 class="section-title reveal">Frequently Asked Questions</h2>
+    <p class="section-sub reveal">Everything you need to know</p>
+    <div class="faq-grid">
+      <div class="faq-item open"><div class="faq-question">How does Razorpay work? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Razorpay provides a complete payment infrastructure. You integrate our APIs, and we handle transactions, settlements, and compliance.</div></div>
+      <div class="faq-item"><div class="faq-question">How do settlements happen? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Settlements are automatically processed to your bank account within T+2 days. Instant settlement is also available for eligible businesses.</div></div>
+      <div class="faq-item"><div class="faq-question">Can I accept international payments? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Yes! Razorpay supports 135+ currencies and multiple payment methods including cards, Apple Pay, and bank transfers.</div></div>
+    </div>
+  </section>
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col"><h5>Products</h5><ul><li>Payment Gateway</li><li>Payment Links</li><li>UPI</li><li>Subscriptions</li></ul></div>
+      <div class="footer-col"><h5>Resources</h5><ul><li>Documentation</li><li>API Reference</li><li>Support</li><li>Blog</li></ul></div>
+      <div class="footer-col"><h5>Developers</h5><ul><li>GitHub</li><li>SDKs</li><li>Plugins</li><li>Changelog</li></ul></div>
+      <div class="footer-col"><h5>Support</h5><ul><li>Help Center</li><li>Contact</li><li>Community</li><li>Status</li></ul></div>
+      <div class="footer-col"><h5>Company</h5><ul><li>About</li><li>Careers</li><li>Press</li><li>Privacy</li></ul></div>
+      <div class="footer-col"><h5>Follow Us</h5><ul><li><i class="fab fa-twitter"></i> Twitter</li><li><i class="fab fa-linkedin"></i> LinkedIn</li><li><i class="fab fa-youtube"></i> YouTube</li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Razorpay Clone</span>
+      <span>Privacy</span><span>Terms</span><span>Refund</span><span>Cookie Policy</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== SCROLL TOP ========== -->
+<button class="scroll-top" id="scrollTopBtn"><i class="fas fa-chevron-up"></i></button>
+
+<script>
+  (function() {
+    // mobile menu
+    const toggle = document.getElementById('menuToggle');
+    const links = document.getElementById('navLinks');
+    toggle.addEventListener('click', (e) => { e.stopPropagation(); links.classList.toggle('open'); });
+    document.querySelectorAll('.nav-links > li').forEach(li => {
+      if (!li.classList.contains('has-mega') && !li.classList.contains('has-dropdown')) {
+        li.addEventListener('click', () => links.classList.remove('open'));
+      }
+    });
+
+    // navbar shadow
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 20));
+
+    // scroll top
+    const btn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', () => btn.classList.toggle('show', window.scrollY > 400));
+    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // ===== Generic hover handler for full-width mega menus =====
+    function wireHoverMenu(li, menu) {
+      if (!li || !menu) return;
+      let closeTimer = null;
+      function open() { clearTimeout(closeTimer); menu.style.opacity = '1'; menu.style.visibility = 'visible'; menu.style.transform = 'translateY(0)'; }
+      function scheduleClose() { closeTimer = setTimeout(() => { menu.style.opacity = ''; menu.style.visibility = ''; menu.style.transform = ''; }, 150); }
+      li.addEventListener('mouseenter', open);
+      li.addEventListener('mouseleave', scheduleClose);
+      menu.addEventListener('mouseenter', open);
+      menu.addEventListener('mouseleave', scheduleClose);
+    }
+    function wireHoverDropdown(li, dropdown) {
+      if (!li || !dropdown) return;
+      let closeTimer = null;
+      function open() { clearTimeout(closeTimer); dropdown.style.opacity = '1'; dropdown.style.visibility = 'visible'; dropdown.style.transform = 'translateX(-50%) translateY(0)'; }
+      function scheduleClose() { closeTimer = setTimeout(() => { dropdown.style.opacity = ''; dropdown.style.visibility = ''; dropdown.style.transform = ''; }, 150); }
+      li.addEventListener('mouseenter', open);
+      li.addEventListener('mouseleave', scheduleClose);
+      dropdown.addEventListener('mouseenter', open);
+      dropdown.addEventListener('mouseleave', scheduleClose);
+    }
+
+    const megaMenuLis = document.querySelectorAll('.nav-links li.has-mega');
+    const megaMenuIds = ['paymentsMega', 'bankingMega', 'resourcesMega'];
+    megaMenuLis.forEach((li, i) => { const menu = document.getElementById(megaMenuIds[i]); wireHoverMenu(li, menu); });
+    const dropdownLis = document.querySelectorAll('.nav-links li.has-dropdown');
+    const dropdownIds = ['payrollDropdown', 'partnersDropdown'];
+    dropdownLis.forEach((li, i) => { const dropdown = document.getElementById(dropdownIds[i]); wireHoverDropdown(li, dropdown); });
+
+    // ===== SCROLL REVEAL (Intersection Observer) =====
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => observer.observe(el));
+
+    // ===== ANIMATED COUNTERS =====
+    const counters = document.querySelectorAll('.counter');
+    let countersAnimated = false;
+    function animateCounters() {
+      if (countersAnimated) return;
+      countersAnimated = true;
+      counters.forEach(counter => {
+        const target = parseInt(counter.getAttribute('data-target'));
+        let current = 0;
+        const step = Math.ceil(target / 60);
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            counter.textContent = target;
+            clearInterval(timer);
+          } else {
+            counter.textContent = current;
+          }
+        }, 25);
+      });
+    }
+
+    // trigger counters when stats section becomes visible
+    const statsSection = document.querySelector('.stats-grid');
+    if (statsSection) {
+      const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateCounters();
+          }
+        });
+      }, { threshold: 0.3 });
+      statsObserver.observe(statsSection);
+    }
+
+    // ===== FAQ ACCORDION =====
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', function() {
+        const item = this.parentElement;
+        const isOpen = item.classList.contains('open');
+        // close all
+        document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
